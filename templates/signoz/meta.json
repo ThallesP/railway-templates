@@ -1,5 +1,5 @@
 {
-  "code": "4eaRnT",
+  "code": "signoz-4",
   "name": "SigNoz",
   "description": "Open source APM with OpenTelemetry traces, logs and metrics on ClickHouse",
   "category": "Observability",
