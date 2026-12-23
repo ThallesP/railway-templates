@@ -1,0 +1,14 @@
+{
+  "code": "quickwit-2",
+  "name": "Quickwit",
+  "description": "Open source log and trace search engine with OpenTelemetry ingest",
+  "category": "Observability",
+  "image": "https://cdn.jsdelivr.net/gh/ThallesP/quickwit-on-railway@main/assets/quickwit.svg",
+  "keywords": [
+    "quickwit",
+    "logs",
+    "search",
+    "opentelemetry",
+    "tracing"
+  ]
+}
