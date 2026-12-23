@@ -21,3 +21,5 @@
 {"date":"2026-09-27","at":"2026-09-27T13:38:00Z","code":"microsoftsql-server-mssql","kind":"rename","detail":"MicrosoftSQL Server (MSSQL) -> Microsoft SQL Server (MSSQL)"}
 {"date":"2026-09-27","at":"2026-09-27T13:40:00Z","code":"AMx6AD","kind":"config","detail":"removed the dead glitchtip-worker service from the template"}
 {"date":"2026-10-07","at":"2026-10-07T02:39:54Z","code":"millionsend","kind":"publish","detail":"first publish: description, category, image, overview"}
+{"date":"2026-12-23","at":"2026-12-23T18:00:00Z","code":"BLEtpx","kind":"publish","detail":"overview: EULA defaults to TRUE, MAX_MEMORY=2G, memory FAQ"}
+{"date":"2026-12-23","at":"2026-12-23T20:15:00Z","code":"4eaRnT","kind":"config","detail":"new SigNoz template (unpublished): 4 services, icons, variable descriptions, metadata; fresh deploy passed"}
