@@ -24,3 +24,4 @@
 {"date":"2026-12-23","at":"2026-12-23T18:00:00Z","code":"BLEtpx","kind":"publish","detail":"overview: EULA defaults to TRUE, MAX_MEMORY=2G, memory FAQ"}
 {"date":"2026-12-23","at":"2026-12-23T20:15:00Z","code":"signoz-4","kind":"config","detail":"new SigNoz template (draft code 4eaRnT): 4 services, icons, variable descriptions, metadata; fresh deploy passed"}
 {"date":"2026-12-23","at":"2026-12-23T21:10:00Z","code":"signoz-4","kind":"publish","detail":"first publish: description, category (Observability), image, overview"}
+{"date":"2026-12-23","at":"2026-12-23T21:35:00Z","code":"uptrace-2","kind":"publish","detail":"new Uptrace template, first publish: 4 services, icons, variable descriptions, description, category (Observability), image, overview; fresh deploy passed"}
