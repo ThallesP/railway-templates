@@ -1,0 +1,14 @@
+{
+  "code": "uptrace-2",
+  "name": "Uptrace",
+  "description": "Open source APM for OpenTelemetry tracing, logs and metrics on ClickHouse",
+  "category": "Observability",
+  "image": "https://cdn.jsdelivr.net/gh/ThallesP/uptrace-on-railway@main/assets/uptrace.svg",
+  "keywords": [
+    "uptrace",
+    "opentelemetry",
+    "apm",
+    "tracing",
+    "clickhouse"
+  ]
+}

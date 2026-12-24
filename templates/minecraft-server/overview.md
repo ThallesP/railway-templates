@@ -8,7 +8,7 @@ The template is a single service. Its Dockerfile starts from `itzg/minecraft-ser
 
 The dashboard signs you in with your Railway account and only admits people who can see this service in the Railway project, so there is no separate admin password to manage. From it you can run console commands, tail the log, upload plugins and edit configuration files.
 
-The one thing you must do at deploy time is set `EULA` to `TRUE`, which records your agreement to the [Minecraft End User License Agreement](https://aka.ms/MinecraftEULA). The server refuses to start with any other value.
+`EULA` comes set to `TRUE`, which records your agreement to the [Minecraft End User License Agreement](https://aka.ms/MinecraftEULA). Read it before you deploy; the server refuses to start with any other value.
 
 ## Common Use Cases
 
@@ -35,9 +35,9 @@ The one thing you must do at deploy time is set `EULA` to `TRUE`, which records 
 Variables worth knowing:
 
 ```
-EULA=TRUE                      # required, your acceptance of the Minecraft EULA
+EULA=TRUE                      # set by default, your acceptance of the Minecraft EULA
 TYPE=PAPER                     # any type the itzg image supports (VANILLA, FABRIC, FORGE, ...)
-MAX_MEMORY=8G                  # JVM heap ceiling, lower it on small plans
+MAX_MEMORY=2G                  # JVM heap ceiling, raise it if your plan has more memory
 USE_AIKAR_FLAGS=true
 ENABLE_AUTOPAUSE=true          # pause the JVM when nobody is online
 MOTD=                          # optional server list message
@@ -53,7 +53,7 @@ You pay for the memory and CPU the server actually uses, per second, instead of 
 
 ### The server starts and stops right away. What is wrong?
 
-Two causes account for nearly every failed deploy of this template. First, `EULA` must be exactly `TRUE`; the server exits otherwise. Second, memory: the Trial plan allows 1 GB of RAM per service, and a modern Paper server does not fit in that. On the Hobby plan or above, raise the service's memory limit if you see the JVM being killed, and set `MAX_MEMORY` below the plan limit so the heap cannot exceed what Railway allows.
+Two causes account for nearly every failed deploy of this template. First, `EULA` must stay exactly `TRUE` (the default); the server exits otherwise. Second, memory: the Trial plan allows 1 GB of RAM per service, and a modern Paper server does not fit in that. On the Hobby plan or above, raise the service's memory limit if you see the JVM being killed, and set `MAX_MEMORY` below the plan limit so the heap cannot exceed what Railway allows.
 
 ### How do players connect?
 
@@ -69,7 +69,7 @@ Open the dashboard, browse to `/data/plugins` and upload the jar, or edit `serve
 
 ### How much RAM should I give it?
 
-Paper runs comfortably for a few players at 2 to 4 GB. `MAX_MEMORY` defaults to 8G; on Railway the service memory limit is what you actually pay for, so set the two consistently. Idle usage drops when autopause is on.
+Paper runs comfortably for a few players at 2 to 4 GB. `MAX_MEMORY` defaults to 2G, which fits most plans; raise it for more players or plugins and keep it about 1G below the service's memory limit, since that limit is what Railway enforces. Idle usage drops when autopause is on.
 
 ### Is the world safe if I redeploy?
 

@@ -1,0 +1,14 @@
+{
+  "code": "signoz-4",
+  "name": "SigNoz",
+  "description": "Open source APM with OpenTelemetry traces, logs and metrics on ClickHouse",
+  "category": "Observability",
+  "image": "https://cdn.jsdelivr.net/gh/ThallesP/signoz-on-railway@main/assets/signoz.svg",
+  "keywords": [
+    "signoz",
+    "opentelemetry",
+    "apm",
+    "observability",
+    "clickhouse"
+  ]
+}
