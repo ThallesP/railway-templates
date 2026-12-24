@@ -6,9 +6,9 @@ n8n is a fair-code workflow automation tool: you build automations in a visual, 
 
 ## About Hosting n8n
 
-The template deploys two services. **n8n** runs the official `n8nio/n8n` image behind a public Railway domain with a `/healthz` health check, so a new deploy only receives traffic once it answers. **Postgres** runs Railway's SSL-enabled PostgreSQL image on a persistent volume. n8n reaches it over Railway's private network, so database traffic never leaves the project and is not billed as egress.
+The template deploys two services. **n8n** runs the official `n8nio/n8n` image, pinned to a stable release we test-deploy before every bump, behind a public Railway domain with a `/healthz` health check, so a new deploy only receives traffic once it answers. **Postgres** runs Railway's SSL-enabled PostgreSQL image on a persistent volume. n8n reaches it over Railway's private network, so database traffic never leaves the project and is not billed as egress.
 
-Everything n8n needs to come up is set for you: `DB_TYPE=postgresdb` with host, port, user, password and database name referenced from the Postgres service, `WEBHOOK_URL` pointing at the service's public domain so webhook and OAuth callbacks resolve to the right place, and `N8N_ENCRYPTION_KEY` generated at deploy time so stored credentials survive restarts and redeploys. On first visit n8n asks you to create the owner account. There is no password to look up.
+Everything n8n needs to come up is set for you: `DB_TYPE=postgresdb` with host, port, user, password and database name referenced from the Postgres service, `N8N_WEBHOOK_URL` pointing at the service's public domain so webhook and OAuth callbacks resolve to the right place, and `N8N_ENCRYPTION_KEY` generated at deploy time so stored credentials survive restarts and redeploys. On first visit n8n asks you to create the owner account. There is no password to look up.
 
 By default n8n uses SQLite. Its own hosting docs say: "If you're setting n8n up for a team or a production environment, consider a more robust database like Postgres rather than the built-in default." That is what this template does.
 
@@ -21,7 +21,7 @@ By default n8n uses SQLite. Its own hosting docs say: "If you're setting n8n up 
 
 ## Dependencies for n8n Hosting
 
-- `n8nio/n8n`, the official image, untagged so a redeploy picks up the latest release
+- `n8nio/n8n`, the official image, pinned to a tested stable release (checked weekly and moved forward only after a fresh test deploy passes)
 - PostgreSQL (`ghcr.io/railwayapp-templates/postgres-ssl`) with a Railway volume mounted at `/var/lib/postgresql/data`
 - A Railway public domain for the editor and webhooks, and the private network between the two services
 
@@ -43,16 +43,16 @@ DB_POSTGRESDB_PORT=${{Postgres.PGPORT}}
 DB_POSTGRESDB_USER=${{Postgres.POSTGRES_USER}}
 DB_POSTGRESDB_PASSWORD=${{Postgres.POSTGRES_PASSWORD}}
 DB_POSTGRESDB_DATABASE=${{Postgres.POSTGRES_DB}}
-WEBHOOK_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
+N8N_WEBHOOK_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
 N8N_ENCRYPTION_KEY=${{secret()}}
 N8N_PORT=5678
 ```
 
-Newer n8n releases call the webhook variable `N8N_WEBHOOK_URL`; the old name still works and only logs a deprecation warning. The n8n service has no volume of its own: workflows, credentials and executions live in PostgreSQL, and the encryption key lives in the variable above. If your workflows move large files, set `N8N_DEFAULT_BINARY_DATA_MODE=filesystem` and attach a volume at `/home/node/.n8n`.
+`N8N_WEBHOOK_URL` replaces the deprecated `WEBHOOK_URL` that older guides use, and sets the base URL for both test and production webhooks. The n8n service has no volume of its own: workflows, credentials and executions live in PostgreSQL, and the encryption key lives in the variable above. If your workflows move large files, set `N8N_DEFAULT_BINARY_DATA_MODE=filesystem` and attach a volume at `/home/node/.n8n`.
 
 ## Why Deploy n8n on Railway?
 
-Both services, their networking and their secrets are created in one deploy, and Railway's TemplateCI runs this template on a schedule to confirm it still comes up healthy. Upgrading is a redeploy. Scaling is a slider on the service. When you outgrow a single instance, n8n's queue mode with Redis and workers is a configuration change, not a migration, because the data is already in PostgreSQL.
+Both services, their networking and their secrets are created in one deploy, and Railway's TemplateCI runs this template on a schedule to confirm it still comes up healthy. Upgrading is one image tag. Scaling is a slider on the service. When you outgrow a single instance, n8n's queue mode with Redis and workers is a configuration change, not a migration, because the data is already in PostgreSQL.
 
 ## Frequently Asked Questions
 
@@ -70,11 +70,11 @@ Workflows, credentials and execution history are in the PostgreSQL service on it
 
 ### How do I update n8n?
 
-Redeploy the n8n service. The image is untagged, so Railway pulls the current release. Read the n8n release notes first when a major version changes.
+New deploys start on the stable release this template was last tested with; we check for a newer one every week and only move the template after a fresh deploy passes. To upgrade an instance you already have, open the n8n service's settings, change the image tag in its source to a newer version from the [n8n releases](https://github.com/n8n-io/n8n/releases), and deploy. Back up PostgreSQL and read the release notes first when the major version changes.
 
 ### Can I use my own domain?
 
-Yes. Add a custom domain to the n8n service in its settings. `WEBHOOK_URL` follows the service's public domain, so webhooks and OAuth redirects keep working; if an integration still shows the old address, set the variable to your domain explicitly.
+Yes. Add a custom domain to the n8n service in its settings. `N8N_WEBHOOK_URL` follows the service's public domain, so webhooks and OAuth redirects keep working; if an integration still shows the old address, set the variable to your domain explicitly.
 
 ### Do I need queue mode or workers?
 
