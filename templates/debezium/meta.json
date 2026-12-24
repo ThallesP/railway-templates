@@ -1,0 +1,14 @@
+{
+  "code": "debezium",
+  "name": "Debezium",
+  "description": "Postgres change data capture (CDC) to Redis Streams, no Kafka needed",
+  "category": "Queues",
+  "image": "https://cdn.jsdelivr.net/gh/ThallesP/debezium-on-railway@main/assets/debezium.svg",
+  "keywords": [
+    "debezium",
+    "cdc",
+    "postgres",
+    "redis",
+    "streams"
+  ]
+}
